@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>План до Нового года</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3efe6; --ink: #1c1914; --muted: #5c564c; --card: #fffdf8;
+      --accent: #0f7a66; --line: #d9d0c0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Manrope, sans-serif; background: var(--bg); color: var(--ink); }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 18px 64px; }
+    h1, h2 { font-family: Unbounded, sans-serif; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.15rem; margin-top: 28px; color: var(--accent); }
+    .card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 12px; padding: 14px 16px; margin: 12px 0;
+    }
+    table { width: 100%; border-collapse: collapse; background: var(--card); font-size: 0.95rem; }
+    th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #ebe4d6; }
+    a { color: var(--accent); }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../index.html">← К материалам</a>
+    <h1>План до Нового года</h1>
+    <p class="muted">90 минут · КОМПАС-3D v22</p>
+
+    <div class="card">
+      <strong>Занятие 1</strong> — принтер + бирка в чертеже (<code>birka.cdw</code>). Материалы готовы.
+    </div>
+
+    <h2>Занятие 2 · Углубление 2D</h2>
+    <p>Сопряжения, фаски, симметрия. Результат: орнамент / пол-снежинки / звезда.</p>
+    <table>
+      <tr><th>Время</th><th>Блок</th></tr>
+      <tr><td>0–10</td><td>Добить размеры бирки</td></tr>
+      <tr><td>10–30</td><td>Демо: сопряжения, зеркало</td></tr>
+      <tr><td>30–80</td><td>Практика орнамента</td></tr>
+      <tr><td>80–90</td><td>Сохранение <code>ornament.cdw</code></td></tr>
+    </table>
+
+    <h2>Занятие 3 · Вход в 3D</h2>
+    <p>Документ «Деталь», эскиз, выдавливание. Результат: <code>birka.m3d</code>, толщина 2–3 мм.</p>
+    <table>
+      <tr><th>Время</th><th>Блок</th></tr>
+      <tr><td>0–10</td><td>Чертёж vs деталь</td></tr>
+      <tr><td>10–25</td><td>Создать деталь, эскиз на плоскости</td></tr>
+      <tr><td>25–55</td><td>Контур + выдавливание</td></tr>
+      <tr><td>55–75</td><td>Отверстие насквозь</td></tr>
+      <tr><td>75–90</td><td>Сохранение; STL показывает педагог</td></tr>
+    </table>
+
+    <h2>Занятие 4 · Новогодний финиш</h2>
+    <p>Плоская игрушка на ёлку + 15 мин демо слайсера. Печать — после занятия.</p>
+    <table>
+      <tr><th>Время</th><th>Блок</th></tr>
+      <tr><td>0–20</td><td>Ограничения и выбор шаблона</td></tr>
+      <tr><td>20–65</td><td>Модель</td></tr>
+      <tr><td>65–80</td><td>Слайсер: слой, заполнение ~15%, без поддержек</td></tr>
+      <tr><td>80–90</td><td>Очередь на печать</td></tr>
+    </table>
+
+    <h2>После каникул</h2>
+    <table>
+      <tr><th>Период</th><th>Фокус</th></tr>
+      <tr><td>Январь</td><td>Вращение, массив, фаски</td></tr>
+      <tr><td>Февраль</td><td>Сборки, зазор под печать</td></tr>
+      <tr><td>Март</td><td>Слайсер, опоры, полезная вещь</td></tr>
+      <tr><td>Апрель–май</td><td>Итоговый проект + выставка</td></tr>
+    </table>
+  </main>
+</body>
+</html>

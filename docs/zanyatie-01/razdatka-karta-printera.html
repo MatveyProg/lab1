@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Раздатка · Карта принтера</title>
+  <style>
+    @page { size: A4; margin: 12mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #111;
+      background: #fff;
+    }
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 14mm 14mm 12mm;
+    }
+    h1 {
+      font-size: 18pt;
+      margin: 0 0 4mm;
+    }
+    .meta {
+      font-size: 11pt;
+      margin-bottom: 6mm;
+    }
+    .meta span {
+      display: inline-block;
+      min-width: 55mm;
+      border-bottom: 1px solid #333;
+      margin-left: 2mm;
+    }
+    .frame {
+      border: 2px solid #222;
+      height: 120mm;
+      position: relative;
+      margin-bottom: 7mm;
+      background: #fafafa;
+    }
+    svg { width: 100%; height: 100%; display: block; }
+    .blank-note {
+      position: absolute;
+      left: 4mm;
+      bottom: 3mm;
+      font-size: 9pt;
+      color: #666;
+    }
+    ol {
+      margin: 0;
+      padding-left: 6mm;
+      font-size: 12pt;
+      line-height: 1.55;
+    }
+    .rules {
+      margin-top: 7mm;
+      border-top: 1px solid #999;
+      padding-top: 4mm;
+    }
+    .rules h2 {
+      font-size: 12pt;
+      margin: 0 0 2mm;
+    }
+    .rules ul {
+      margin: 0;
+      padding-left: 5mm;
+      font-size: 10.5pt;
+    }
+    .answers {
+      margin-top: 10mm;
+      padding-top: 5mm;
+      border-top: 1px dashed #999;
+      font-size: 10pt;
+      color: #444;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      .sheet { width: auto; min-height: auto; padding: 0; }
+    }
+    .no-print {
+      max-width: 210mm;
+      margin: 12px auto;
+      padding: 0 14mm;
+      font-size: 14px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <p class="no-print">Распечатать: Ctrl+P · на ученика — верхний блок. Ответы внизу — только педагогу (обрезать или не печатать вторую часть).</p>
+
+  <div class="sheet">
+    <h1>Карта 3D-принтера</h1>
+    <div class="meta">
+      Фамилия, имя: <span></span>
+      &nbsp;&nbsp; Дата: <span style="min-width:30mm"></span>
+    </div>
+
+    <div class="frame">
+      <svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+        <rect x="180" y="70" width="380" height="300" rx="8" fill="#eee" stroke="#222" stroke-width="3"/>
+        <rect x="210" y="290" width="320" height="18" rx="3" fill="#ccc" stroke="#222"/>
+        <rect x="330" y="120" width="90" height="70" rx="6" fill="#ddd" stroke="#222" stroke-width="2"/>
+        <circle cx="375" cy="200" r="8" fill="#fff" stroke="#222" stroke-width="2"/>
+        <rect x="590" y="100" width="70" height="120" rx="8" fill="#ddd" stroke="#222"/>
+        <path d="M590 140 C520 140, 470 150, 420 155" stroke="#222" stroke-width="3" fill="none"/>
+        <!-- leader lines / blank labels -->
+        <line x1="370" y1="308" x2="370" y2="360" stroke="#222" stroke-width="1.5"/>
+        <rect x="310" y="360" width="120" height="28" fill="#fff" stroke="#222"/>
+        <line x1="375" y1="120" x2="375" y2="50" stroke="#222" stroke-width="1.5"/>
+        <rect x="315" y="22" width="120" height="28" fill="#fff" stroke="#222"/>
+        <line x1="375" y1="208" x2="455" y2="250" stroke="#222" stroke-width="1.5"/>
+        <rect x="455" y="240" width="110" height="28" fill="#fff" stroke="#222"/>
+        <line x1="625" y1="220" x2="625" y2="280" stroke="#222" stroke-width="1.5"/>
+        <rect x="565" y="280" width="120" height="28" fill="#fff" stroke="#222"/>
+        <line x1="180" y1="200" x2="110" y2="200" stroke="#222" stroke-width="1.5"/>
+        <rect x="20" y="186" width="90" height="28" fill="#fff" stroke="#222"/>
+        <line x1="200" y1="90" x2="120" y2="50" stroke="#222" stroke-width="1.5"/>
+        <rect x="40" y="28" width="100" height="28" fill="#fff" stroke="#222"/>
+      </svg>
+      <div class="blank-note">Подпишите пустые рамки</div>
+    </div>
+
+    <ol>
+      <li>Подпишите на схеме: <strong>стол</strong>, <strong>сопло / хотэнд</strong>, <strong>экструдер</strong> (блок над соплом), <strong>катушка</strong>, <strong>рама</strong>, <strong>оси</strong>.</li>
+      <li>Сверьте с соседом (1 минута).</li>
+      <li>Будьте готовы назвать 2 правила безопасности.</li>
+    </ol>
+
+    <div class="rules">
+      <h2>Безопасность (запомните)</h2>
+      <ul>
+        <li>Не трогать стол и сопло — горячие.</li>
+        <li>Руки вне зоны движения осей.</li>
+        <li>Печать только с разрешения педагога.</li>
+        <li>Дым / запах гари — сразу сказать.</li>
+      </ul>
+    </div>
+
+    <div class="answers">
+      <strong>Ответы для педагога:</strong>
+      верхняя рамка над оранжевым блоком — хотэнд/экструдер-зона;
+      точка внизу блока — сопло;
+      длинная планка внизу рамы — стол;
+      боковой цилиндр — катушка;
+      левая рамка у корпуса — рама;
+      верхняя левая — оси X/Y/Z.
+      (На занятии достаточно принять близкие по смыслу подписи.)
+    </div>
+  </div>
+</body>
+</html>

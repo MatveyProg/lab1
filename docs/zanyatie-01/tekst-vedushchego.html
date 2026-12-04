@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Текст ведущего · Занятие 1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3efe6;
+      --ink: #1c1914;
+      --muted: #5c564c;
+      --card: #fffdf8;
+      --accent: #0f7a66;
+      --line: #d9d0c0;
+      --quote: #e7f3ef;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Manrope, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 18px 64px;
+    }
+    h1, h2, h3 { font-family: Unbounded, sans-serif; line-height: 1.2; }
+    h1 { font-size: 1.7rem; margin-bottom: 8px; }
+    h2 {
+      font-size: 1.2rem;
+      margin: 32px 0 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+    h3 { font-size: 1rem; margin: 18px 0 8px; color: var(--accent); }
+    .meta { color: var(--muted); margin-bottom: 20px; }
+    .meta p { margin: 4px 0; }
+    blockquote {
+      margin: 10px 0;
+      padding: 14px 16px;
+      background: var(--quote);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+    }
+    blockquote p { margin: 0 0 10px; }
+    blockquote p:last-child { margin-bottom: 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      background: var(--card);
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #ebe4d6; }
+    ul, ol { padding-left: 1.2rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+    a { color: var(--accent); }
+    .back { display: inline-block; margin-bottom: 18px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../index.html">← К материалам</a>
+    <h1>Занятие 1 · Текст ведущего</h1>
+    <div class="meta">
+      <p><strong>90 минут</strong> · КОМПАС-3D v22 · FDM-принтер</p>
+      <p>Результат: карта принтера + файл <code>birka.cdw</code></p>
+    </div>
+
+    <div class="card">
+      <strong>До занятия (10–15 мин):</strong>
+      <ul>
+        <li>Принтер включён; по желанию — короткий демо-принт в фоне</li>
+        <li>КОМПАС-3D v22 открыт на всех ПК</li>
+        <li>Папки <code>Фамилия_Имя / Занятие01</code></li>
+        <li>Презентация на проекторе (F — полный экран)</li>
+        <li>Раздатки «Карта принтера» распечатаны</li>
+      </ul>
+    </div>
+
+    <h2>0:00–0:10 · Старт</h2>
+    <p>Слайды: титул, «Куда идём», «Цели»</p>
+    <blockquote>
+      <p>Всем привет. Это кружок по 3D-моделированию и 3D-печати. Мы встречаемся раз в неделю по полтора часа — до весны, до апреля–мая.</p>
+      <p>Коротко, куда идём. Сначала учимся понимать принтер и правильно чертить. Потом делаем 3D-модели, нарезаем их в слайсере и печатаем. Цепочка: идея → чертёж 2D → модель 3D → STL → слайсер → принтер.</p>
+      <p>До Нового года: уверенно работать в КОМПАС в 2D и сделать первую простую деталь. После каникул — свои проекты и печать.</p>
+      <p>Сегодня три дела: устройство принтера, безопасность, первый чертёж «бирка» в КОМПАС-3D v22. В конце у каждого — сохранённый файл.</p>
+    </blockquote>
+
+    <h2>0:10–0:35 · Принтер и безопасность</h2>
+
+    <h3>Безопасность (~5 мин)</h3>
+    <blockquote>
+      <p>Сначала правила — без них к принтеру не подходим.</p>
+      <p>Стол и сопло горячие — не трогаем. Механизм двигается — руки вне зоны. Печать и пластик — только с разрешения. Дым или запах гари — сразу сказать, не чиним сами.</p>
+    </blockquote>
+    <p>Хором: «Что нельзя трогать?» → стол и сопло.</p>
+
+    <h3>Как печатает (~5 мин)</h3>
+    <blockquote>
+      <p>Принтер FDM плавит пластиковую нить и кладёт её слой за слоем — как точный клеевой пистолет по программе.</p>
+      <p>Нить — филамент, у нас PLA 1,75 мм. Принтер читает G-code. G-code делает слайсер. Слайсеру нужна модель. Модель делаем в КОМПАС.</p>
+    </blockquote>
+
+    <h3>Узлы на станке (~10–12 мин)</h3>
+    <blockquote>
+      <p>Рама — скелет. Оси X и Y — по плоскости, Z — высота слоёв. Стол (bed) — площадка печати. Хотэнд и сопло — плавление и выход пластика. Экструдер толкает нить. Катушка — «чернила». Экран и плата — мозги, плату не открываем.</p>
+    </blockquote>
+
+    <h3>Карта принтера (5–7 мин)</h3>
+    <blockquote>
+      <p>Раздаю схему. Подпишите: стол, сопло, экструдер, катушка, оси. Минута с соседом — сверяем у доски.</p>
+    </blockquote>
+
+    <h2>0:35–0:45 · Мост к КОМПАС</h2>
+    <blockquote>
+      <p>Принтер честный: что спроектировали — то и получите. Сегодня документ «Чертёж», файл <code>.cdw</code>. Позже — «Деталь» <code>.m3d</code>, выдавим бирку и напечатаем.</p>
+    </blockquote>
+    <p>На доске: <strong>2D → 3D → STL → слайсер → печать</strong>.</p>
+
+    <h2>0:45–1:20 · КОМПАС-3D v22</h2>
+
+    <h3>Создание чертежа</h3>
+    <blockquote>
+      <p>Стартовый экран: <strong>Создать → Чертёж</strong>. Или Файл → Создать → Чертёж. А4, миллиметры. Масштаб — колёсико мыши.</p>
+    </blockquote>
+
+    <h3>Интерфейс</h3>
+    <blockquote>
+      <p>Сверху лента. Слева дерево — пока почти не трогаем. Привязки включены. Ошибка — Ctrl+Z.</p>
+    </blockquote>
+
+    <h3>Задание «Бирка» (20–25 мин)</h3>
+    <blockquote>
+      <p>1) Прямоугольник 40×20 мм. 2) Окружность ⌀4 мм у короткого края. 3) Все размеры. 4) По желанию скругления R2–R3.</p>
+      <p>Сохранить: Файл → Сохранить как… → своя папка → Занятие01 → <code>birka.cdw</code>.</p>
+    </blockquote>
+
+    <div class="card">
+      <strong>Дифференциация:</strong> быстрые — скругления и аккуратные размеры; медленные — контур + габарит 40×20, отверстие добьём вместе.
+    </div>
+
+    <h2>1:20–1:30 · Финиш</h2>
+    <blockquote>
+      <p>Кто назовёт четыре узла? Два правила безопасности — соседу. Файл на месте? В следующий раз — сопряжения и орнамент. Потом бирка в 3D и игрушка на ёлку.</p>
+    </blockquote>
+
+    <h2>Если отстаём</h2>
+    <table>
+      <thead><tr><th>Ситуация</th><th>Что срезать</th></tr></thead>
+      <tbody>
+        <tr><td>Долго входили в КОМПАС</td><td>Карту устно у станка</td></tr>
+        <tr><td>Много возни с мышью</td><td>Без скруглений</td></tr>
+        <tr><td>Не на всех ПК КОМПАС</td><td>Работа в парах</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Шпаргалка КОМПАС-3D v22</h2>
+    <table>
+      <thead><tr><th>Действие</th><th>Как</th></tr></thead>
+      <tbody>
+        <tr><td>Новый чертёж</td><td>Создать → Чертёж</td></tr>
+        <tr><td>Прямоугольник / окружность</td><td>Лента → геометрия</td></tr>
+        <tr><td>Размеры</td><td>Лента → размеры (линейный, диаметральный)</td></tr>
+        <tr><td>Скругление</td><td>Лента → скругление</td></tr>
+        <tr><td>Отмена</td><td>Ctrl+Z</td></tr>
+        <tr><td>Сохранить</td><td>Файл → Сохранить как… → .cdw</td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:28px;color:var(--muted);font-size:0.92rem">Полная версия также в файле <code>tekst-vedushchego.md</code></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Занятие 1 · Принтер и КОМПАС-3D v22</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #12151a;
+      --bg-2: #1a2030;
+      --panel: #222a3a;
+      --ink: #eef2f7;
+      --muted: #9aa8bc;
+      --accent: #3db8a0;
+      --accent-2: #e8a04a;
+      --line: rgba(238, 242, 247, 0.12);
+      --danger: #e07171;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Manrope, sans-serif;
+      overflow: hidden;
+    }
+
+    body {
+      background:
+        radial-gradient(1200px 700px at 10% -10%, #24324a 0%, transparent 55%),
+        radial-gradient(900px 600px at 100% 0%, #1c3a34 0%, transparent 50%),
+        var(--bg);
+    }
+
+    .deck {
+      height: 100%;
+      width: 100%;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      height: 100%;
+      padding: clamp(28px, 5vw, 64px);
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.1rem;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .slide.active { display: flex; }
+
+    .eyebrow {
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    h1 {
+      font-family: Unbounded, sans-serif;
+      font-size: clamp(2rem, 4.6vw, 3.4rem);
+      line-height: 1.12;
+      font-weight: 600;
+      max-width: 18ch;
+    }
+
+    h2 {
+      font-family: Unbounded, sans-serif;
+      font-size: clamp(1.55rem, 3.2vw, 2.4rem);
+      line-height: 1.15;
+      font-weight: 600;
+    }
+
+    .lead {
+      font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+      color: var(--muted);
+      max-width: 46ch;
+      line-height: 1.45;
+    }
+
+    ul {
+      list-style: none;
+      display: grid;
+      gap: 0.7rem;
+      font-size: clamp(1.05rem, 1.5vw, 1.28rem);
+      max-width: 50ch;
+    }
+
+    ul li {
+      padding-left: 1.1rem;
+      position: relative;
+      line-height: 1.35;
+    }
+
+    ul li::before {
+      content: "";
+      width: 0.42rem;
+      height: 0.42rem;
+      border-radius: 50%;
+      background: var(--accent);
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      width: min(100%, 980px);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      width: min(100%, 980px);
+    }
+
+    .card {
+      background: color-mix(in srgb, var(--panel) 88%, transparent);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      min-height: 110px;
+    }
+
+    .card h3 {
+      font-family: Unbounded, sans-serif;
+      font-size: 0.95rem;
+      margin-bottom: 0.45rem;
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.4;
+    }
+
+    .path {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+      font-weight: 600;
+    }
+
+    .path span {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .path i {
+      color: var(--accent);
+      font-style: normal;
+      opacity: 0.8;
+    }
+
+    .steps {
+      display: grid;
+      gap: 0.65rem;
+      width: min(100%, 760px);
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 2.4rem 1fr;
+      gap: 0.8rem;
+      align-items: start;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--bg-2) 80%, transparent);
+    }
+
+    .num {
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: #0d1514;
+      font-weight: 700;
+    }
+
+    .warn {
+      border-color: color-mix(in srgb, var(--danger) 45%, var(--line));
+      background: color-mix(in srgb, var(--danger) 10%, var(--panel));
+    }
+
+    .warn h3 { color: #ffb4b4; }
+
+    .task {
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+      background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
+      max-width: 720px;
+    }
+
+    .task strong { color: var(--accent); }
+
+    .footer-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      background: linear-gradient(to top, rgba(18, 21, 26, 0.95), transparent);
+      font-size: 0.85rem;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .progress {
+      width: min(240px, 30vw);
+      height: 3px;
+      background: var(--line);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+    }
+
+    .hint {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      opacity: 0.75;
+    }
+
+    .big-list li { font-size: clamp(1.15rem, 1.8vw, 1.45rem); }
+
+    .diagram {
+      width: min(100%, 820px);
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background:
+        linear-gradient(160deg, #1c2536, #151b26 55%, #1a2a28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .diagram svg { width: 100%; height: 100%; display: block; }
+
+    .label-tag {
+      display: inline-block;
+      margin-top: 0.35rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 800px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      h1 { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hint">← → или пробел · F — полный экран</div>
+  <div class="deck" id="deck">
+
+    <!-- 1 -->
+    <section class="slide active">
+      <div class="eyebrow">Кружок · занятие 1 · 90 минут</div>
+      <h1>3D-принтер и база КОМПАС-3D</h1>
+      <p class="lead">Знакомимся с железом, правилами безопасности и первым чертежом в КОМПАС-3D v22.</p>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide">
+      <div class="eyebrow">Куда идём</div>
+      <h2>От эскиза до детали на столе</h2>
+      <div class="path">
+        <span>Идея</span><i>→</i>
+        <span>2D в КОМПАС</span><i>→</i>
+        <span>3D-модель</span><i>→</i>
+        <span>STL</span><i>→</i>
+        <span>Слайсер</span><i>→</i>
+        <span>Печать</span>
+      </div>
+      <p class="lead">До Нового года: уверенный 2D и первая простая 3D-деталь. До весны — свои проекты и печать.</p>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide">
+      <div class="eyebrow">Сегодня</div>
+      <h2>Цели занятия</h2>
+      <ul class="big-list">
+        <li>Разобрать устройство FDM-принтера</li>
+        <li>Запомнить правила безопасности</li>
+        <li>Сделать первый чертёж в КОМПАС-3D v22</li>
+        <li>Сохранить файл «бирка» с размерами</li>
+      </ul>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide">
+      <div class="eyebrow">Важно</div>
+      <h2>Безопасность</h2>
+      <div class="grid-2">
+        <div class="card warn">
+          <h3>Горячее</h3>
+          <p>Стол и сопло нагреваются. Не трогать во время работы и сразу после.</p>
+        </div>
+        <div class="card warn">
+          <h3>Движение</h3>
+          <p>Оси ездят быстро. Руки и волосы — вне зоны печати.</p>
+        </div>
+        <div class="card warn">
+          <h3>Только с разрешения</h3>
+          <p>Запускать печать, менять пластик и трогать настройки — только педагог или по команде.</p>
+        </div>
+        <div class="card warn">
+          <h3>Если странно</h3>
+          <p>Запах гари, дым, скрежет — сразу сказать. Не «починить самому».</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide">
+      <div class="eyebrow">FDM-принтер</div>
+      <h2>Как он печатает</h2>
+      <p class="lead">Пластиковая нить плавится и кладётся слой за слоем. Как горячий клеевой пистолет, только точнее и по программе.</p>
+      <ul>
+        <li>Материал кружка: <strong style="color:#eef2f7">PLA</strong>, диаметр обычно 1.75 мм</li>
+        <li>Файл для принтера — <strong style="color:#eef2f7">G-code</strong> (его делает слайсер)</li>
+        <li>Мы пока учимся правильно чертить — без этого печать бессмысленна</li>
+      </ul>
+    </section>
+
+    <!-- 6 -->
+    <section class="slide">
+      <div class="eyebrow">Устройство</div>
+      <h2>Главные узлы</h2>
+      <div class="diagram" aria-hidden="true">
+        <svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+          <rect x="180" y="70" width="380" height="300" rx="8" fill="#2a3344" stroke="#6f7f96" stroke-width="3"/>
+          <rect x="210" y="290" width="320" height="18" rx="3" fill="#3db8a0"/>
+          <text x="370" y="335" fill="#9aa8bc" font-size="18" text-anchor="middle" font-family="Manrope,sans-serif">Стол (bed)</text>
+          <rect x="330" y="120" width="90" height="70" rx="6" fill="#e8a04a"/>
+          <text x="375" y="160" fill="#1a1510" font-size="16" text-anchor="middle" font-weight="700" font-family="Manrope,sans-serif">Хотэнд</text>
+          <circle cx="375" cy="200" r="7" fill="#e07171"/>
+          <text x="375" y="225" fill="#ffb4b4" font-size="14" text-anchor="middle" font-family="Manrope,sans-serif">сопло</text>
+          <rect x="590" y="100" width="70" height="120" rx="8" fill="#44536b" stroke="#9aa8bc"/>
+          <text x="625" y="250" fill="#9aa8bc" font-size="16" text-anchor="middle" font-family="Manrope,sans-serif">Катушка</text>
+          <path d="M590 140 C520 140, 470 150, 420 155" stroke="#cfd8e6" stroke-width="4" fill="none"/>
+          <text x="120" y="220" fill="#9aa8bc" font-size="16" text-anchor="middle" font-family="Manrope,sans-serif">Рама</text>
+          <text x="370" y="55" fill="#9aa8bc" font-size="16" text-anchor="middle" font-family="Manrope,sans-serif">Оси X / Y / Z</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide">
+      <div class="eyebrow">Узлы подробнее</div>
+      <h2>Что за что отвечает</h2>
+      <div class="grid-3">
+        <div class="card"><h3>Рама и оси</h3><p>Каркас и направляющие. X и Y — по плоскости, Z — высота слоёв.</p></div>
+        <div class="card"><h3>Стол</h3><p>Площадка печати. Часто с подогревом. Деталь должна «прилипнуть» к первому слою.</p></div>
+        <div class="card"><h3>Экструдер</h3><p>Мотор и шестерня, которые толкают нить к хотэнду.</p></div>
+        <div class="card"><h3>Хотэнд + сопло</h3><p>Нагрев и выход расплава. Сопло тонкое — не ковырять!</p></div>
+        <div class="card"><h3>Филамент</h3><p>Катушка пластика. Для кружка берём PLA — проще и безопаснее.</p></div>
+        <div class="card"><h3>Экран / плата</h3><p>Мозги принтера. Файлы обычно с SD или по USB/сети.</p></div>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="slide">
+      <div class="eyebrow">Практика 5–7 мин</div>
+      <h2>Карта принтера</h2>
+      <ul class="big-list">
+        <li>Возьмите раздатку без подписей</li>
+        <li>Подпишите: стол, сопло, экструдер, катушка, оси</li>
+        <li>Сверьте с соседом (1 минута)</li>
+        <li>Проверим у доски</li>
+      </ul>
+    </section>
+
+    <!-- 9 -->
+    <section class="slide">
+      <div class="eyebrow">Связка</div>
+      <h2>Зачем нам КОМПАС</h2>
+      <p class="lead">Принтер печатает только то, что правильно спроектировано. Ошибка в размере на экране = брак на столе.</p>
+      <ul>
+        <li>Сегодня: документ <strong style="color:#eef2f7">Чертёж</strong> (.cdw)</li>
+        <li>Позже: документ <strong style="color:#eef2f7">Деталь</strong> (.m3d) и печать</li>
+        <li>Версия программы: <strong style="color:#eef2f7">КОМПАС-3D v22</strong></li>
+      </ul>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide">
+      <div class="eyebrow">КОМПАС-3D v22</div>
+      <h2>Стартовый экран</h2>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div><strong>Запускаем КОМПАС-3D v22</strong><div class="label-tag">Дождитесь стартовой страницы</div></div></div>
+        <div class="step"><div class="num">2</div><div><strong>Создать → Чертёж</strong><div class="label-tag">Не «Деталь» и не «Сборка» — сегодня только 2D</div></div></div>
+        <div class="step"><div class="num">3</div><div><strong>Формат А4, единицы — миллиметры</strong><div class="label-tag">Проверьте в параметрах документа, если спросит</div></div></div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide">
+      <div class="eyebrow">Интерфейс v22</div>
+      <h2>Где что лежит</h2>
+      <div class="grid-2">
+        <div class="card"><h3>Лента (сверху)</h3><p>Вкладки с командами: геометрические объекты, размеры, редактирование.</p></div>
+        <div class="card"><h3>Дерево слева</h3><p>Виды и слои чертежа. Пока почти не трогаем.</p></div>
+        <div class="card"><h3>Поле чертежа</h3><p>Сюда рисуем. Масштаб: колёсико мыши.</p></div>
+        <div class="card"><h3>Привязки</h3><p>Помогают попасть в точку, середину, пересечение. Держим включёнными.</p></div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide">
+      <div class="eyebrow">Инструменты</div>
+      <h2>Минимум на сегодня</h2>
+      <div class="grid-3">
+        <div class="card"><h3>Прямоугольник</h3><p>Контур бирки 40×20 мм.</p></div>
+        <div class="card"><h3>Окружность</h3><p>Отверстие ⌀4 мм.</p></div>
+        <div class="card"><h3>Отрезок</h3><p>Если нужно достроить линии.</p></div>
+        <div class="card"><h3>Размер линейный</h3><p>Длина и ширина.</p></div>
+        <div class="card"><h3>Размер диаметральный</h3><p>Для отверстия.</p></div>
+        <div class="card"><h3>Отмена / удалить</h3><p>Ctrl+Z — лучший друг.</p></div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide">
+      <div class="eyebrow">Практика</div>
+      <h2>Задание «Бирка»</h2>
+      <div class="task">
+        <p>1. Прямоугольник <strong>40 × 20 мм</strong></p>
+        <p>2. Окружность <strong>⌀ 4 мм</strong> ближе к одному короткому краю</p>
+        <p>3. Проставить <strong>все размеры</strong></p>
+        <p>4. По желанию: скругления углов <strong>R2–R3</strong></p>
+        <p style="margin-top:0.7rem">Сохранить в папку: <strong>Фамилия_Имя / Занятие01 / birka.cdw</strong></p>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide">
+      <div class="eyebrow">КОМПАС-3D v22</div>
+      <h2>Как сохранить</h2>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div><strong>Файл → Сохранить как…</strong></div></div>
+        <div class="step"><div class="num">2</div><div><strong>Папка кружка → своя фамилия → Занятие01</strong></div></div>
+        <div class="step"><div class="num">3</div><div><strong>Имя: birka.cdw</strong><div class="label-tag">Тип файла чертежа КОМПАС — .cdw</div></div></div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide">
+      <div class="eyebrow">Проверка</div>
+      <h2>Занятие удалось, если…</h2>
+      <ul class="big-list">
+        <li>Называете 4+ узла принтера</li>
+        <li>Помните 2 правила безопасности</li>
+        <li>Файл birka.cdw лежит в вашей папке</li>
+        <li>На чертеже есть размеры</li>
+      </ul>
+    </section>
+
+    <!-- 16 -->
+    <section class="slide">
+      <div class="eyebrow">Дальше</div>
+      <h2>Следующее занятие</h2>
+      <p class="lead">Сопряжения, симметрия и аккуратный орнамент / снежинка в 2D. Бирку потом превратим в 3D и напечатаем.</p>
+      <ul>
+        <li>Дома по желанию: набросать на бумаге идею ёлочной игрушки</li>
+        <li>Не нужно устанавливать ничего самостоятельно</li>
+      </ul>
+    </section>
+
+    <!-- 17 -->
+    <section class="slide">
+      <div class="eyebrow">До Нового года</div>
+      <h2>Короткий маршрут</h2>
+      <div class="grid-2">
+        <div class="card"><h3>Занятие 2</h3><p>2D: сопряжения, симметрия, орнамент.</p></div>
+        <div class="card"><h3>Занятие 3</h3><p>Деталь: эскиз → выдавливание бирки.</p></div>
+        <div class="card"><h3>Занятие 4</h3><p>Новогодняя игрушка + демо слайсера.</p></div>
+        <div class="card"><h3>После каникул</h3><p>Больше 3D, сборки, печать своих моделей.</p></div>
+      </div>
+    </section>
+
+    <!-- 18 -->
+    <section class="slide">
+      <div class="eyebrow">Спасибо</div>
+      <h1>Вопросы?</h1>
+      <p class="lead">Сдаём раздатки, проверяем сохранение файлов, выключаем ПК по инструкции кабинета.</p>
+    </section>
+  </div>
+
+  <div class="footer-bar">
+    <div>Занятие 1 · КОМПАС-3D v22</div>
+    <div class="progress"><i id="bar"></i></div>
+    <div id="counter">1 / 1</div>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const counter = document.getElementById("counter");
+    const bar = document.getElementById("bar");
+    let i = 0;
+
+    function show(n) {
+      i = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, idx) => s.classList.toggle("active", idx === i));
+      counter.textContent = `${i + 1} / ${slides.length}`;
+      bar.style.width = `${((i + 1) / slides.length) * 100}%`;
+    }
+
+    function next() { show(i + 1); }
+    function prev() { show(i - 1); }
+
+    document.addEventListener("keydown", (e) => {
+      if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) {
+        e.preventDefault();
+        next();
+      } else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) {
+        e.preventDefault();
+        prev();
+      } else if (e.key === "Home") {
+        show(0);
+      } else if (e.key === "End") {
+        show(slides.length - 1);
+      } else if (e.key.toLowerCase() === "f") {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+        else document.exitFullscreen();
+      }
+    });
+
+    document.getElementById("deck").addEventListener("click", (e) => {
+      if (e.clientX > window.innerWidth * 0.55) next();
+      else prev();
+    });
+
+    show(0);
+  </script>
+</body>
+</html>

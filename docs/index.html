@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Кружок 3D · материалы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #14181f;
+      --card: #1e2633;
+      --ink: #eef2f7;
+      --muted: #9aa8bc;
+      --accent: #3db8a0;
+      --line: rgba(238,242,247,.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Manrope, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 500px at 0% 0%, #24324a, transparent 55%),
+        radial-gradient(700px 400px at 100% 0%, #1c3a34, transparent 50%),
+        var(--bg);
+      padding: 40px 20px 60px;
+    }
+    main { max-width: 720px; margin: 0 auto; }
+    h1 {
+      font-family: Unbounded, sans-serif;
+      font-size: 1.8rem;
+      margin: 0 0 8px;
+    }
+    .sub { color: var(--muted); margin-bottom: 28px; line-height: 1.45; }
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      transition: border-color .15s ease;
+    }
+    a.card:hover { border-color: var(--accent); }
+    a.card strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    a.card span { color: var(--muted); font-size: 0.92rem; }
+    .tag {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: var(--accent);
+      font-size: 0.8rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="tag">Кружок · 90 мин · КОМПАС-3D v22</div>
+    <h1>Материалы занятия 1</h1>
+    <p class="sub">Принтер + база черчения в КОМПАС. Откройте презентацию на проекторе, текст ведущего — с телефона или второго экрана.</p>
+
+    <a class="card" href="slides.html"><strong>Слайды картинками (телефон)</strong><span>Все 18 слайдов вертикальной лентой</span></a>
+    <a class="card" href="zanyatie-01/presentation.html">
+      <strong>Презентация</strong>
+      <span>Слайды для проектора · стрелки / пробел · F — полный экран</span>
+    </a>
+    <a class="card" href="zanyatie-01/tekst-vedushchego.html">
+      <strong>Текст ведущего</strong>
+      <span>Поминутный сценарий, фразы, шпаргалка v22</span>
+    </a>
+    <a class="card" href="zanyatie-01/razdatka-karta-printera.html">
+      <strong>Раздатка «Карта принтера»</strong>
+      <span>Печать на A4 · Ctrl+P</span>
+    </a>
+    <a class="card" href="zanyatie-01/plan-do-novogo-goda.html">
+      <strong>План до Нового года</strong>
+      <span>Занятия 2–4 кратко + ориентир на весну</span>
+    </a>
+  </main>
+</body>
+</html>
